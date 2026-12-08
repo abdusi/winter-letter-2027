@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071719">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Зимнее письмо, наши любимые моменты и маленький сюрприз под Новый год.">
+  <meta property="og:title" content="Зимнее письмо · 2027">
+  <meta property="og:description" content="С Новым 2027 Годом, любимая!">
+  <title>Зимнее письмо · 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script async src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#memories">К воспоминаниям</a>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-star" viewBox="0 0 48 48">
+      <path d="M24 1c.8 14.4 7.6 21.2 23 23-15.4 1.8-22.2 8.6-23 23C23.2 32.6 16.4 25.8 1 24 16.4 22.2 23.2 15.4 24 1Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M24 11v26M11 24h26" stroke="currentColor" stroke-width=".65" opacity=".6"/>
+    </symbol>
+    <symbol id="icon-photo" viewBox="0 0 48 48">
+      <rect x="6" y="8" width="36" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="1.15"/>
+      <circle cx="31" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.15"/>
+      <path d="m6 35 12-13 11 10 5-5 8 8" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-film" viewBox="0 0 48 48">
+      <rect x="6" y="8" width="36" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="1.15"/>
+      <path d="M13 8v32M35 8v32M6 18h7m-7 12h7m22-12h7m-7 12h7m-21-12 8 6-8 6Z" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-sound" viewBox="0 0 24 24">
+      <path d="M4 10v4h4l4 4V6l-4 4H4Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-gift" viewBox="0 0 24 24">
+      <path d="M4 11h16v9H4zm-1-4h18v4H3zm9 0v13m0-13H8.7a2.1 2.1 0 1 1 2-2.8L12 7Zm0 0h3.3a2.1 2.1 0 1 0-2-2.8L12 7Z" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <header class="masthead">
+    <a class="wordmark" href="#hero">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-star"/></svg>
+      Зимнее письмо
+    </a>
+    <a class="masthead-link" href="#finale">К подарку</a>
+  </header>
+
+  <main>
+    <section id="hero" class="hero" aria-labelledby="hero-title">
+      <div class="hero-frost" aria-hidden="true"></div>
+      <div class="hero-border" aria-hidden="true"></div>
+      <div class="hero-content" data-enter>
+        <svg class="hero-star" viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-star"/></svg>
+        <h1 id="hero-title"><span class="hero-opening">С Новым</span> <span class="hero-year">2027</span> <span class="hero-address">Годом, любимая!</span></h1>
+        <p>Давай вспомним, как тепло нам было вместе.</p>
+      </div>
+      <a class="hero-scroll" href="#memories">
+        <span>Наши воспоминания</span>
+        <span class="scroll-ring" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v13m-5-5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </section>
+
+    <div id="journey" class="journey">
+      <svg class="story-line" viewBox="0 0 1000 3000" preserveAspectRatio="none" aria-hidden="true">
+        <path class="story-guide" d="M500 0 C500 120 785 135 785 300 S225 485 225 665 S815 815 815 1010 S210 1190 210 1390 S775 1570 775 1750 S260 1940 260 2115 S740 2290 740 2460 S500 2690 500 3000"/>
+        <path id="story-stroke" d="M500 0 C500 120 785 135 785 300 S225 485 225 665 S815 815 815 1010 S210 1190 210 1390 S775 1570 775 1750 S260 1940 260 2115 S740 2290 740 2460 S500 2690 500 3000"/>
+      </svg>
+
+      <section id="memories" class="memories wrap" aria-labelledby="memories-title">
+        <div class="section-heading">
+          <svg class="section-star" viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-star"/></svg>
+          <h2 id="memories-title">Моменты,<br><em>которые греют</em></h2>
+        </div>
+
+        <div class="memory-scene">
+          <div class="memory-motion" data-reveal>
+            <figure class="memory-card">
+              <div class="media-shell photo-shell">
+                <div class="media-contents" data-parallax>
+                  <div class="placeholder-art placeholder-art--jade" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#icon-photo"/></svg><span>Место для первого фото</span></div>
+                  <!-- ФОТО 1. Положи photo1.webp в assets/ или измени data-src. -->
+                  <img data-src="assets/photo1.webp" alt="Наше первое фото в этой истории" width="1200" height="1500" decoding="async">
+                </div>
+              </div>
+              <figcaption>
+                <!-- ПОДПИСЬ 1. Замени заголовок и текст своим воспоминанием. -->
+                <h3>С тобой теплее</h3>
+                <p>Здесь можно вспомнить, чем нам запомнился этот день.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="memory-scene memory-scene--right">
+          <div class="memory-motion" data-reveal>
+            <figure class="memory-card">
+              <div class="media-shell photo-shell">
+                <div class="media-contents" data-parallax>
+                  <div class="placeholder-art placeholder-art--blue" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#icon-photo"/></svg><span>Место для второго фото</span></div>
+                  <!-- ФОТО 2. Положи photo2.webp в assets/ или измени data-src. -->
+                  <img data-src="assets/photo2.webp" alt="Наше второе фото в этой истории" width="1200" height="1500" decoding="async">
+                </div>
+              </div>
+              <figcaption>
+                <!-- ПОДПИСЬ 2. Замени заголовок и текст своим воспоминанием. -->
+                <h3>Хочется запомнить</h3>
+                <p>Здесь можно оставить маленькую деталь, которую помним только мы.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="memory-scene">
+          <div class="memory-motion" data-reveal>
+            <figure class="memory-card">
+              <div class="media-shell photo-shell">
+                <div class="media-contents" data-parallax>
+                  <div class="placeholder-art placeholder-art--amber" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#icon-photo"/></svg><span>Место для третьего фото</span></div>
+                  <!-- ФОТО 3. Положи photo3.webp в assets/ или измени data-src. -->
+                  <img data-src="assets/photo3.webp" alt="Наше третье фото в этой истории" width="1200" height="1500" decoding="async">
+                </div>
+              </div>
+              <figcaption>
+                <!-- ПОДПИСЬ 3. Замени заголовок и текст своим воспоминанием. -->
+                <h3>Мой любимый кадр</h3>
+                <p>Здесь можно написать, почему хочется возвращаться к этому снимку.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="films" class="films wrap" aria-labelledby="films-title">
+        <div class="section-heading">
+          <svg class="section-star" viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-star"/></svg>
+          <h2 id="films-title">Как будто <em>снова рядом</em></h2>
+        </div>
+        <div class="film-grid">
+          <figure class="film-frame" data-reveal>
+            <div class="media-shell film-shell">
+              <div class="placeholder-art placeholder-art--blue" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#icon-film"/></svg><span>Место для первого видео</span></div>
+              <!-- ВИДЕО 1. Положи video1.mp4 в assets/. -->
+              <video data-src="assets/video1.mp4" autoplay muted loop playsinline preload="none" aria-label="Наше первое видео"></video>
+              <button type="button" class="sound-button" data-sound disabled aria-pressed="false" aria-label="Включить звук">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-sound"/><path class="sound-off" d="m16 10 4 4m0-4-4 4"/><path class="sound-on" d="M16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg><span class="sound-label">Включить звук</span>
+              </button>
+            </div>
+          </figure>
+          <figure class="film-frame" data-reveal>
+            <div class="media-shell film-shell">
+              <div class="placeholder-art placeholder-art--amber" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#icon-film"/></svg><span>Место для второго видео</span></div>
+              <!-- ВИДЕО 2. Положи video2.mp4 в assets/. -->
+              <video data-src="assets/video2.mp4" autoplay muted loop playsinline preload="none" aria-label="Наше второе видео"></video>
+              <button type="button" class="sound-button" data-sound disabled aria-pressed="false" aria-label="Включить звук">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-sound"/><path class="sound-off" d="m16 10 4 4m0-4-4 4"/><path class="sound-on" d="M16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg><span class="sound-label">Включить звук</span>
+              </button>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <section id="finale" class="finale" aria-labelledby="finale-title">
+        <div class="letter" data-reveal>
+          <svg class="final-symbol" viewBox="0 0 100 93" aria-hidden="true">
+            <path class="final-symbol-guide" d="M50 10v13C66 1 93 14 91 35c-2 19-24 34-41 48C33 69 11 54 9 35 7 14 34 1 50 23"/>
+            <path id="final-symbol" d="M50 10v13C66 1 93 14 91 35c-2 19-24 34-41 48C33 69 11 54 9 35 7 14 34 1 50 23"/>
+          </svg>
+          <div class="letter-content">
+            <!-- ФИНАЛ. Здесь можно написать большое поздравление. -->
+            <h2 id="finale-title">В новом году <em>я хочу…</em></h2>
+            <p>Чтобы у тебя было больше дней, в которые хочется улыбаться просто так. Чтобы оставалось время на всё, что ты любишь. И чтобы у нас было побольше вечеров, когда можно укрыться одним пледом и забыть про часы.</p>
+            <p class="letter-signature">С любовью, твой.</p>
+            <button id="wish-button" class="gold-button" type="button" aria-haspopup="dialog" aria-controls="surprise-dialog">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-gift"/></svg>
+              Загадать желание
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="surprise-dialog" class="surprise" aria-labelledby="surprise-title">
+    <canvas id="confetti-layer" aria-hidden="true"></canvas>
+    <div class="surprise-inner">
+      <form method="dialog" class="surprise-close">
+        <button data-dialog-close type="submit" aria-label="Закрыть сюрприз" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+      </form>
+      <svg class="surprise-star" viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-star"/></svg>
+      <!-- СЮРПРИЗ. Замени заголовок и текст на своё желание или подарок. -->
+      <h2 id="surprise-title">Моё желание <em>уже загадано</em></h2>
+      <p>Ещё один год рядом с тобой. И много-много после него.</p>
+    </div>
+  </dialog>
+</body>
+</html>
