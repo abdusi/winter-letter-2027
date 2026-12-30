@@ -472,6 +472,55 @@
     const dialog = document.querySelector("#surprise-dialog");
     const closeButton = dialog.querySelector("[data-dialog-close]");
     const dialogCanvas = document.querySelector("#confetti-layer");
+    const WISH_ENDPOINT = "https://letteforlobe.abdurahimholbutaev.workers.dev";
+    const form = dialog.querySelector("#wish-form");
+    const field = form.querySelector("#wish-text");
+    const status = form.querySelector("#wish-status");
+    const submit = form.querySelector("button");
+    const success = dialog.querySelector("#wish-success");
+    const title = success.querySelector("h2");
+    field.addEventListener("input", () => { status.textContent = ""; });
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (submit.disabled || form.hidden) return;
+      const wish = field.value.trim();
+      if (!wish || Array.from(wish).length > 2000) {
+        status.textContent = wish ? "Сократи желание до 2000 символов." : "Напиши своё желание.";
+        field.focus();
+        return;
+      }
+      status.textContent = "";
+      submit.disabled = true;
+      field.readOnly = true;
+      submit.textContent = "Отправляю…";
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 20000);
+      try {
+        const response = await fetch(WISH_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ wish }),
+          signal: controller.signal,
+        });
+        if (!response.ok || (await response.json()).ok !== true) throw new Error();
+      } catch {
+        status.textContent = "Не удалось подтвердить отправку. Попробуй ещё раз.";
+        return;
+      } finally {
+        clearTimeout(timer);
+        submit.disabled = false;
+        field.readOnly = false;
+        submit.textContent = "Отправить желание";
+      }
+      form.reset();
+      form.hidden = true;
+      success.hidden = false;
+      dialog.setAttribute("aria-labelledby", title.id);
+      if (dialog.hasAttribute("open")) {
+        title.focus();
+        celebrate();
+      }
+    });
     const nativeDialog = typeof dialog.showModal === "function";
     if (!nativeDialog) dialog.classList.add("dialog-fallback");
     let fire;
@@ -522,7 +571,10 @@
       document.documentElement.classList.add("dialog-open");
       suspendFilms(true);
       if (typeof navigator.vibrate === "function") navigator.vibrate([50, 30, 50]);
-      celebrate();
+      if (form.hidden) {
+        title.focus();
+        celebrate();
+      }
     });
 
     dialog.addEventListener("close", afterClose);
@@ -544,7 +596,15 @@
       });
       dialog.addEventListener("keydown", (event) => {
         if (event.key === "Escape") close();
-        if (event.key === "Tab") event.preventDefault();
+        if (event.key !== "Tab") return;
+        const last = form.hidden ? closeButton : submit.disabled ? field : submit;
+        if (event.shiftKey && document.activeElement === closeButton) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          closeButton.focus();
+        }
       });
     }
   }

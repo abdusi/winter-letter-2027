@@ -444,6 +444,27 @@ h2 em { color: var(--gold); font-weight: 500; }
 }
 .surprise h2 { font-size: clamp(2.6rem, 9vw, 4.55rem); }
 .surprise h2 em { display: block; }
+#wish-text {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 1.35rem 0 .6rem;
+  padding: .85rem 1rem;
+  resize: vertical;
+  border: 1px solid #f3d48980;
+  border-radius: .85rem;
+  background: #07171980;
+  color: var(--ivory);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+#wish-text::placeholder { color: #ddd5c1bf; }
+#wish-text:focus { outline: 2px solid var(--gold); outline-offset: 2px; }
+#wish-hint, #wish-status { font-size: .82rem; line-height: 1.5; color: #ddd5c1; }
+#wish-status:not(:empty) { margin-top: .6rem; color: #ffbfae; }
+#wish-form .gold-button { margin-top: 1.15rem; }
+#wish-form .gold-button:disabled { opacity: .7; cursor: wait; }
 .surprise-star { width: 2.5rem; margin: 0 auto 1.1rem; color: var(--gold); }
 .surprise-close { position: absolute; top: .55rem; right: .55rem; }
 .surprise-close button {

@@ -186,16 +186,24 @@
     </div>
   </main>
 
-  <dialog id="surprise-dialog" class="surprise" aria-labelledby="surprise-title">
+  <dialog id="surprise-dialog" class="surprise" aria-labelledby="wish-title">
     <canvas id="confetti-layer" aria-hidden="true"></canvas>
     <div class="surprise-inner">
       <form method="dialog" class="surprise-close">
         <button data-dialog-close type="submit" aria-label="Закрыть сюрприз" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
       </form>
       <svg class="surprise-star" viewBox="0 0 48 48" aria-hidden="true"><use href="#icon-star"/></svg>
-      <!-- СЮРПРИЗ. Замени заголовок и текст на своё желание или подарок. -->
-      <h2 id="surprise-title">Моё желание <em>уже загадано</em></h2>
-      <p>Ещё один год рядом с тобой. И много-много после него.</p>
+      <form id="wish-form">
+        <h2 id="wish-title"><label for="wish-text">Загадать <em>желание</em></label></h2>
+        <textarea id="wish-text" rows="4" required placeholder="В новом году я мечтаю…" aria-describedby="wish-hint wish-status"></textarea>
+        <div id="wish-hint">Желание придёт мне в Telegram · до 2000 символов</div>
+        <div id="wish-status" role="status"></div>
+        <button class="gold-button" type="submit">Отправить желание</button>
+      </form>
+      <div id="wish-success" hidden>
+        <h2 id="surprise-title" tabindex="-1">Моё желание <em>уже загадано</em></h2>
+        <p>Ещё один год рядом с тобой. И много-много после него.</p>
+      </div>
     </div>
   </dialog>
 </body>
